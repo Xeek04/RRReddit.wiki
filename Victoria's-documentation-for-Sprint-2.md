@@ -1,12 +1,11 @@
 
-# Sprint 2
-## Victoria's User Story: As a user, I can join a subreddit.
+# Victoria's User Story: As a user, I can join a subreddit.
 
-### Task: As a user, I can see what subreddits I joined on my account page.
+## Task: As a user, I can see what subreddits I joined on my account page.
 The two files I used for this task are Privacy.cshtml and HomeController.cs
 Privacy.cshtml focuses on the frontend while HomeController.cs focuses on the backend.
 
-## Frontend:
+### Frontend:
 The first thing we want to do for accomplishing this task is creating a button called "View Joined Subreddits".
 As the name applies, pressing this button should display a model that shows what subreddits a user has joined. 
 To tackle creating the button we have the following code. 
@@ -74,7 +73,7 @@ This function deals with dynamically updating the list of subreddits in our moda
 ***
 
 
-## Backend:
+### Backend:
 As you can see in our function created for the eventListener of 'fetchSubreddits' we use the path /Home/GetSubreddits. This refers to a function used in our HomeController.cs
 
 ```
