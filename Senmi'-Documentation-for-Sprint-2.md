@@ -1,4 +1,4 @@
-**# Commenting on Posts**
+# Commenting on Posts
 
 ** Feature Overview **
 The commenting feature allows users to add comments to individual posts. Each comment can be submitted dynamically and displayed immediately under the corresponding post. This functionality supports user interaction by letting users share their thoughts and engage with content on the platform.
