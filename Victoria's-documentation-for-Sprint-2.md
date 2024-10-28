@@ -494,7 +494,105 @@ Let's note that the console logs in this function are purely for debugging purpo
 
 
 ## As a developer, I will have the explore page linked to each subreddit page via cards.
-This page will show all 
+This page will show all the subreddits in forms of card in a line. Each box will have a functional join button that updates to database. You will also be able to click on the subreddit card and that will open up the respective subreddit page. 
+
+### Frontend:
+First, let's go over some styling choices we made. These classes will go at the top of our file inside of <style> in our head span.
+
+```
+/* Styles for the explore cards */
+.explore-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-left: 100px; 
+    height: 100%; 
+}
+```
+This class focuses on the layout of the individual cards. We want a noticable border, a box-shadow to appear when hovering, and a set height. We also need to take account of the left sidebar and shift the cards over.  
+```
+    .explore-card .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: black;
+    }
+```
+This class focuses on the text that will be inside of the cards. We want the text to fill up the cards and read like regular.
+```
+.row-cols-1 .col {
+    display: flex;
+    align-items: stretch;
+}
+```
+This class was added to help responsiveness when adjusting the row. 
+```
+.explore-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+```
+This class focuses on how the havering will look. The transform and box-shadow are called in the previous .explore-card class. 
+```
+.explore-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+```
+This class deals with how the image functions inside the card. We want an image towards the tops of our cards. 
+```
+.join-btn {
+    background-color: #0079d3;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+```
+This class focuses on how the join button will look and how the transition will happen for hover. Our general join button will have a shade of blue with white text.
+```
+    .join-btn:hover {
+        background-color: #0056b3;
+    }
+```
+On hover this class will turn the join button to a darker shade of blue.
+```
+.joined {
+    background-color: #28a745 !important; /* green */
+    color: white !important;
+}
+```
+This class is what is responsible for changing the button to 'Joined'. It will change the color and we will change the text in our script.
+```
+/* Toast container positioning */
+.toast-container {
+    position: fixed;
+    top: 70px; 
+    right: 20px;
+    z-index: 1055; 
+}
+```
+This class handles our toast container. We want our notifications to be at the top right of our screen. Preferably between the nav bar and the subreddit header. We also attach a high index value to ensure that our toast is in front of other elements on the page.
+```
+.explore-page-container {
+    padding-top: 10px; 
+}
+```
+This class was added to lower our elements a little in order to not overlap our navbar. 
+
+
+Now moving on to our body. We will have a total of nine cards. I will walk through the steps of the creation of one. To create the rest is simply copy paste with a tiny bit of change. To start we have our class for the container as a whole. 
+```
+<div class="container-fluid explore-page-container">
+    <div class="container">
+        <h1 class="my-4 text-center">Explore Communities</h1>
+
+        <!-- Card Grid for Explore Page -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+```
+This container uses Bootstrap styling and responsiveness. We also apply some of custom class from style. All of the cards will then fall into this container. Hence at the end of implementing your nine cards, you need to include three ending </div> statements.
+
+
 
 
 
