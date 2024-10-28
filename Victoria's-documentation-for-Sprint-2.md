@@ -124,6 +124,284 @@ We have a total of 9 subreddits so there are 9 files that needed to be created. 
 
 The pages will be called in our _Layout.cshtml and Explore.cshtml views. The calling of the subreddit pages are handled by functions in the HomeController.cs . To describe the creation of these files I will walk through the steps taken for our Action subreddit. Then these steps can be applied to the rest of the subreddits with minor tweaks. 
 
-# Frontend: 
-Let's first discuss some styling choices we made. 
+### Frontend: 
+Let's first discuss some styling choices we made. These classes will go at the top of our file inside of <style> in our head span. 
+```
+body {
+    background-color: #f6f7f8;
+}
+```
+We want the background color to be white, so we use the Hex value to accomplish this.
+```
+.subreddit-header {
+    background-color: #0079d3; 
+    color: white;
+    padding: 20px;
+    margin-left: 110px;
+}
+```
+We want our header to stand out, so we make the background color blue with white text. We also want to make it visually pleasing, so we add padding to the edges. Finally, we must shift left a little to account for the left sidebar. By shift left I mean that that element will be starting from the left-hand side of the screen shifted left by 100px. 
+```
+.subreddit-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+```
+This class focuses on the text inside of our header. We want this text to be big, so we increase its size and weight. 
+```
+.create-post-button {
+    margin-top: 10px;
+}
+```
+This is how we positioned the create button. 
+```
+.join-button {
+    margin-top: 10px;
+    margin-left: 30px; 
+}
+```
+This is how we positioned the join button. We also shifted it left a little to make some space between the two buttons. 
+```
+/* changine between join and joined */
+.joined {
+    background-color: #28a745 !important;
+    color: white !important;
+}
+```
+This class is how our button will toggle between join and joined. We will update the inner text of the button during our function, but this class will handle the color change. We want it to change to green when it is joined, and the text will be changed to white for better appearance. 
+```
+.main-content {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 100px; 
+}
+```
+This class handles flexibility while ensuring a good spacing in our elements. We also must shift left to account for the sidebar.  
+```
+.content-area {
+    flex: 0 0 65%;
+    padding: 20px;
+}
+```
+This class is used for our placeholder cards specifically its display.
+```
+.card {
+    background-color: white;
+    border: none;
+    margin-bottom: 15px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+```
+This class is also used with the placeholder cards. It also deals with the display by changing the appearance of our boxes. 
+```
+.sidebar {
+    flex: 0 0 30%;
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-left: 20px;
+    height: 400px; /*if want more in sidebar, update this*/
+}
+```
+This is where our right most sidebar is handled. 
+```
+.sidebar h5 {
+    font-weight: bold;
+    color: #333; 
+}
+```
+Our header texts in the sidebar should be bold and black in color. 
+```
+.sidebar p {
+    font-size: 0.9rem;
+}
+```
+Our texts in sidebar will be of this size. 
+
+Also important to note that we have a class for our toast notifications as well. 
+```
+.toast-container {
+    position: fixed;
+    top: 70px; 
+    right: 20px;
+    z-index: 1055; 
+}
+```
+This class handles our toast container. We want our notifications to be at the top right of our screen. Preferably between the nav bar and the subreddit header. We also attach a high index value to ensure that our toast is in front of other elements on the page. 
+
+
+Now moving on to our body. We will have to make our header, placeholder cards, sidebar, and toasts. To start, how header container is given below.
+```
+<div class="subreddit-header">
+    <div class="container">
+        <h1 class="subreddit-title">r/Action</h1>
+
+        <button class="btn btn-light create-post-button">Create Post</button>
+        <button class="btn btn-light join-button" id="joinButton">Join</button>
+
+    </div>
+</div>
+```
+This is where we provide the title of our subreddit which is r/Action. We also place our two buttons inside here. Our buttons use simple Bootstrap styling. When creating the rest of the subreddits, ensure that the title is changed to match the page being created.
+
+The next two boxes of code will be placed inside a div with the class main-content like so `<div class="container mt-4 main-content">`. This applies that shift left needed while also using some Bootstrap styling. First we have our placeholder cards below.
+```
+<div class="content-area">
+    <div class="card">
+        <h5>Post 1</h5>
+        <p>action action action</p>
+    </div>
+
+    <div class="card">
+        <h5>Post 2</h5>
+        <p>Placeholder example</p>
+    </div>
+
+    <div class="card">
+        <h5>Post 3</h5>
+        <p>Placeholder example</p>
+    </div>
+</div>
+```
+These are simply made cards that just showcase the idea we have planned for our website. Coby has updated this code to dynamically create these cards whenever the create button is activated. The last element inside of main-content is our right-hand sidebar.
+```
+<div class="sidebar">
+    <h5>About Community</h5>
+    <p>
+        Join the Action community for discussions about adrenaline-fueled films.
+        Explore the world of high-risk stunts, intense battles, and heart-pounding excitement.
+    </p>
+
+    <hr>
+
+    <h5>Rules</h5>
+    <ul>
+        <li>Only praise stunts that defy physics; anything realistic will be politely ignored.</li>
+        <li>Spoilers must be handled like a ticking time bomb—diffuse them with a spoiler warning.</li>
+        <li>Explosions in the movie? Your post needs to match that energy—make it exciting!</li>
+        <li>Follow general subreddit rules</li>
+    </ul>
+
+</div>
+```
+This is also a simple element that gives general information about the subreddit. We first want to describe what movies can be expected inside this genre. Then we added some fun rules in the form of lists that tie with this genre. When creating the rest of the subreddit pages, these texts will need to be altered to match the current genre. 
+
+# Toast implementation Frontend
+Finally, we have our toast container. 
+```
+<div class="toast-container">
+    <!-- join notification -->
+    <div id="toastJoin" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                You have joined the Action subreddit!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+
+    <!-- leave notification -->
+    <div id="toastLeave" class="toast align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                You have left the Action subreddit.
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+```
+As you can see what have a toast notification for joining and leaving. They are structured almost identically besides having separate ids, different text, and background color. The bg-success for joining will appear as green while the bg-danger for leaving will appear as red. These notifications use Bootstrap styling for a better appearance. The calling of the notifications will be handled in our functions script. 
+
+First let's note important variables to be created.
+* var joinButton = document.getElementById("joinButton");
+* var toastJoin = new bootstrap.Toast(document.getElementById("toastJoin"));
+* var toastLeave = new bootstrap.Toast(document.getElementById("toastLeave"));
+* var subredditName = "r/Action"; 
+* var userSubreddits = []; 
+We want to be able to easily reference the join button and toast elements. We can do this by getting the element Id and saving it to a variable. Then to make our life easier we want to save our subredditName inside a variable. This is beneficial for when you need to make all the other subreddit pages. You will just have to update this one variable. Finally, we create an empty array that will hold the subreddits the user decides to join. 
+
+Our first function will handle fetching the initial list of joined subreddits from the database.
+```
+function fetchJoinedSubreddits() {
+    fetch('/Home/GetJoinedSubreddits')
+        .then(response => response.json())
+        .then(data => {
+            userSubreddits = (data[0] === "Your not apart of any yet... Join some Subreddits!!") ? [] : data;
+            updateButtonState(); 
+        })
+        .catch(error => console.error('Error fetching subreddits:', error));
+}
+```
+This function calls the HomeController's function GetJoinedSubreddits. The response of that function will be a JSON element that we will save. We then use a ternary operator to easily decide what to do if the list is empty. To explain, if the first element in the data list is the default "empty" string than our UserSubreddits will take in an empty list. If that statement reads as false, then our variable will take in the data collected from the response. Our next step is updating the button states to properly match if the user is joined. We do this by calling the following function.
+```
+function updateButtonState() {
+    if (userSubreddits.includes(subredditName)) {
+        joinButton.textContent = 'Joined';
+        joinButton.classList.add("joined");
+    } else {
+        joinButton.textContent = 'Join';
+        joinButton.classList.remove("joined");
+    }
+}
+```
+# As a developer, I will implement a functional join button.
+**_I added this header to make it easier for navigation. If you just got here, the function above and below this deals with creating a functional join button. These functions along with what will be called in the HomeController are key to joining/leaving functionality of subreddits._**
+
+This function will read if our local variable contains the subredditName. If we get back true than we want to update the join button. We change the text to 'Joined' simply using a built-in function and then we add our class .joined from our styling section in head. If the if-else statement returns false than we update the text to 'Join' and take off the .joined class. Our next step is handling when the join button is activated. We do this using the following function.
+```
+joinButton.addEventListener('click', function () {
+    var action = userSubreddits.includes(subredditName) ? 'unjoin' : 'join';
+
+    console.log("Initial subreddits list:", userSubreddits);
+
+    if (action === 'join') {
+        userSubreddits.push(subredditName);
+        console.log(`Added ${subredditName} to list`);
+    } else {
+        userSubreddits = userSubreddits.filter(sub => sub !== subredditName);
+        console.log(`Removed ${subredditName} from list`);
+    }
+
+    console.log("Final subreddits list:", userSubreddits);
+
+    updateButtonState();
+    showToast(action === 'join'); 
+
+    saveSubreddits(action);
+});
+```
+This EventListener deals with adding and removing subreddits from our local list. To be clear it is not the EventListener specifically handling this but instead the function created inside the EventListener. To start, first we want to know what action is being called into play. We accomplish this using a ternary operator to read if the subreddit is inside the list then we want to unjoin, if it is not then we want to join. Console logs are not necessary to the logic here, but it helped me understand things during debugging. Next we use an if-else statement to update the local list. If our action turns out to be join than we simply push our subreddit into the array. If it is unjoin then we need to filter out the subreddit from our array. We now must update our button state to reflect what the user just did. We also want to show our toast depending on the action. If our action was join than true will be passed else false. Once our local list is updated, we then want to save it into our database using the function saveSubreddits.
+```
+function saveSubreddits() {
+    const updatedSubredditsString = userSubreddits.length > 0 ? userSubreddits.join(', ') : "Your not apart of any yet... Join some Subreddits!!";
+
+    fetch('/Home/UpdateSubredditStatus', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updatedSubreddits: updatedSubredditsString })
+    })
+        .then(response => response.json())
+        .then(data => {
+            console.log("Updated subreddits:", data);
+            
+        })
+        .catch(error => console.error('Error saving subreddits:', error));
+}
+```
+To start we use another ternary operator to easily handle an empty case. If the length of our list is greater than zero than that means we have elements that need to get joined by commas into a single string. If that is false then we have a no joined subreddits, so we want to pass our default message. We use the function in our HomeController called UpdateSubredditStatus that is a post method. We send it our freshly made variable that will be stringified using JSON. The variable updatedSubreddits is from our UserModel that is a class to handle incoming request for the controllers that handle updating subreddits. If all goes well, we included a console log to show what got pushed into the database. Our last function is handling calling toast.
+```
+function showToast(joined) {
+    if (joined) {
+        toastJoin.show();
+    } else {
+        toastLeave.show();
+    }
+}
+```
+This is 
+
 
