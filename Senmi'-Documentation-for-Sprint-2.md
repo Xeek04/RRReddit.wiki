@@ -6,10 +6,10 @@ The commenting feature allows users to add comments to individual posts. Each co
 
 ## Implementation Details
 
-  **Dynamic Comment Box**:
-        Added a comment icon under each post. When clicked, it displays a comment form, which includes:
-            A text input field for users to type their comments.
-            A submit button to post the comment.
+****Dynamic Comment Box**:**
+Added a comment icon under each post. When clicked, it displays a comment form, which includes:
+* A text input field for users to type their comments.
+* A submit button to post the comment.
 
     **JavaScript Logic**:
         Event Listener: The comment icon toggles the visibility of the comment form, allowing users to open and close it.
