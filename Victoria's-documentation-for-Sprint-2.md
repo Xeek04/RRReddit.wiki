@@ -289,7 +289,7 @@ These are simply made cards that just showcase the idea we have planned for our 
 ```
 This is also a simple element that gives general information about the subreddit. We first want to describe what movies can be expected inside this genre. Then we added some fun rules in the form of lists that tie with this genre. When creating the rest of the subreddit pages, these texts will need to be altered to match the current genre. 
 
-# Toast implementation Frontend
+### Toast implementation Frontend
 Finally, we have our toast container. 
 ```
 <div class="toast-container">
@@ -348,7 +348,7 @@ function updateButtonState() {
     }
 }
 ```
-# As a developer, I will implement a functional join button.
+### As a developer, I will implement a functional join button.
 **_I added this header to make it easier for navigation. If you just got here, the function above and below this deals with creating a functional join button. These functions along with what will be called in the HomeController are key to joining/leaving functionality of subreddits._**
 
 This function will read if our local variable contains the subredditName. If we get back true than we want to update the join button. We change the text to 'Joined' simply using a built-in function and then we add our class .joined from our styling section in head. If the if-else statement returns false than we update the text to 'Join' and take off the .joined class. Our next step is handling when the join button is activated. We do this using the following function.
@@ -402,6 +402,89 @@ function showToast(joined) {
     }
 }
 ```
-This is 
+### Toast implementation Frontend
+This is a simple function that displays the proper toast function. The joined parameter is passed from the joinButton.addEventListener which involves reading the action. Basically, if joined is true then we use our previous created toastJoin variable and attach .show() which is a function used with toast. That does what it says and shows the toast. If showToast is called and is passed false, then that means we want to show the leaving notification. 
+
+
+
+***
+
+
+
+### Backend:
+As you can see in our functions we use two paths:
+* /Home/GetJoinedSubreddits
+* /Home/UpdateSubredditStatus
+These refer to functions that are created in our HomeController.cs
+
+The first function to cover is GetJoinedSubreddits. Keep in mind we are using the instantiated variables `private readonly IMongoCollection<DatabaseUser>? _subreddits;` and `_subreddits = mongoDatabase.Database?.GetCollection<DatabaseUser>("subreddits");`
+```
+/* this function is used in modyfing the subreddits during actions of joining/unjoing. called in each subreddit pages */
+[HttpGet]
+public async Task<IActionResult> GetJoinedSubreddits()
+{
+    var user = await _users.Find(_ => true).FirstOrDefaultAsync(); 
+    var subredditsString = user?.Subreddits ?? "";
+
+    return Json(subredditsString.Split(", ").ToList());
+}
+```
+This function is used for getting the joined subreddits under a user. We first get the user by using a .Find call. We than create a variable for storing the string collected from the database under the user's subreddits. Finally, we return a JSON object of that string being split by commas and made into a list. The next function is the UpdateSubredditStatus that handles taking in our local list, converting it to a string, and pushing it into the subreddits field.
+```
+[HttpPost]
+public async Task<IActionResult> UpdateSubredditStatus([FromBody] UpdateSubredditRequest request)
+{
+    Console.WriteLine($"Received request to update subreddits: {request.UpdatedSubreddits}");
+
+    var user = await _users.Find(_ => true).FirstOrDefaultAsync();
+    if (user == null)
+    {
+        Console.WriteLine("User not found");
+        return BadRequest(new { success = false, message = "User not found" });
+    }
+
+    var currentSubredditsString = user.Subreddits ?? "Your not apart of any yet... Join some Subreddits!!";
+    Console.WriteLine($"Current subreddits in database: {currentSubredditsString}");
+
+    var currentSubredditsList = currentSubredditsString == "Your not apart of any yet... Join some Subreddits!!"
+                                ? new List<string>()
+                                : currentSubredditsString.Split(", ").ToList();
+
+    var updatedSubredditsList = request.UpdatedSubreddits.Split(", ").Where(s => !string.IsNullOrEmpty(s)).ToList();
+    Console.WriteLine($"Updated subreddits list to save: {string.Join(", ", updatedSubredditsList)}");
+
+    if (currentSubredditsList.SequenceEqual(updatedSubredditsList))
+    {
+        Console.WriteLine("No changes detected, skipping database update");
+        return Json(new { success = true, message = "No changes made" });
+    }
+
+    var updateFilter = Builders<DatabaseUser>.Filter.Eq(u => u.Id, user.Id);
+    var updateDefinition = Builders<DatabaseUser>.Update.Set(u => u.Subreddits, string.Join(", ", updatedSubredditsList));
+
+    var updateResult = await _users.UpdateOneAsync(updateFilter, updateDefinition);
+    if (updateResult.ModifiedCount > 0)
+    {
+        Console.WriteLine($"Successfully updated subreddits to: {string.Join(", ", updatedSubredditsList)}");
+        return Json(new { success = true, message = "Subreddits updated successfully" });
+    }
+    else
+    {
+        Console.WriteLine("Database update failed");
+        return BadRequest(new { success = false, message = "Database update failed" });
+    }
+}
+```
+Let's note that the console logs in this function are purely for debugging purposes. There is a lot going on in this function, so it helped me see the logic behind everything. To start, first we want to fetch the user like we have been doing. If the user is null than we want to be given an error. Next, we can put the data collected into the variable currentSubredditsString. We will either have a string of subreddits or the default message string. If the current string is the default message than we account for that by initializing the list as empty. Carrying on, we now update the list based on the incoming request. We want to handle if the lists are the same then there is nothing to update. We return early and pass a success. If not, then that means the lists are different, so we want to update the user's subreddits field in the database. To accomplish this, we instantiate and use three variables for updating. Finally, if we modified then our if statement will return true and if not, we will get a false, update failed message. 
+
+
+
+
+***
+***
+
+
+
+
 
 
