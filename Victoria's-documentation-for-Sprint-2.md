@@ -493,6 +493,9 @@ Let's note that the console logs in this function are purely for debugging purpo
 ***
 
 
+## As a developer, I will have the explore page linked to each subreddit page via cards.
+This page will show all 
+
 
 
 
