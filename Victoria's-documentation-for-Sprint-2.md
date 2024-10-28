@@ -1,5 +1,14 @@
 
 # Tori's User Story: As a user, I can join a subreddit.
+This sprint I had the following tasks:
+* As a developer, I will use a model class for the subreddit pages
+* As a developer, I will have the explore page linked to each subreddit page via cards 
+* As a developer, I will implement a functional join button on the subreddit pages and explore page
+* As a developer, I will implement toast notification to notify the user that they joined/left a subreddit
+* As a user, I can see what subreddits I joined on my account page
+* As a developer, I will link the creating post function to each subreddit page (shared)
+
+I have accomplished these tasks and will describe them in this documentation. Some tasks like the joining functionality and toast notifications will be inside of other task's individual documentation parts. I will include frontend/backend for each task. They will be headers that fall under the umbrella of that task. If that was confusing let me explain a little farther, the task "As a developer, I will have the explore page linked to each subreddit page via cards" will have two headers under it called "Frontend:" and "Backend:" but it will also have headers under it for the tasks "functional join button" and "toast notifications". These tasks are under this main task because they were used inside this umbrella. Hence if you want to see those two tasks independently you must go inside the main task first.
 
 ## Task: As a user, I can see what subreddits I joined on my account page.
 Coby has made the account page, and I have gone in and added a "View Joined Subreddits" button. This button fetches from the database what subreddits are under the user and will print it to a model in this view.
@@ -402,7 +411,7 @@ function showToast(joined) {
     }
 }
 ```
-### Toast implementation Frontend
+### Toast implementation Backend
 This is a simple function that displays the proper toast function. The joined parameter is passed from the joinButton.addEventListener which involves reading the action. Basically, if joined is true then we use our previous created toastJoin variable and attach .show() which is a function used with toast. That does what it says and shows the toast. If showToast is called and is passed false, then that means we want to show the leaving notification. 
 
 
