@@ -10,10 +10,13 @@ This sprint I had the following tasks:
 
 I have accomplished these tasks and will describe them in this documentation. Some tasks like the joining functionality and toast notifications will be inside of other task's individual documentation parts. I will include frontend/backend for each task. They will be headers that fall under the umbrella of that task. If that was confusing let me explain a little farther, the task "As a developer, I will have the explore page linked to each subreddit page via cards" will have two headers under it called "Frontend:" and "Backend:" but it will also have headers under it for the tasks "functional join button" and "toast notifications". These tasks are under this main task because they were used inside this umbrella. Hence if you want to see those two tasks independently you must go inside the main task first.
 
+
+
 ## Task: As a user, I can see what subreddits I joined on my account page.
 Coby has made the account page, and I have gone in and added a "View Joined Subreddits" button. This button fetches from the database what subreddits are under the user and will print it to a model in this view.
 The two files I used for this task are Privacy.cshtml and HomeController.cs
 Privacy.cshtml focuses on the frontend while HomeController.cs focuses on the backend.
+
 
 
 ### Frontend:
@@ -26,6 +29,7 @@ To tackle creating the button we have the following code.
 </button>
 ```
 This button uses Bootstrap classes for consistent styling. Once we have our button to trigger the model, our next step is creating our model. 
+
 
 Below is how we decided to set up our subredditsModal. The goal for this model is to populate dynamically with the joined subreddit names.
 ```
@@ -46,6 +50,8 @@ Below is how we decided to set up our subredditsModal. The goal for this model i
 </div>
 ```
 We decided to use a simple design using Bootstrap that would also include a Bootstrap-styled list. The functions at the bottom of our page will populate this model where we indicated. 
+
+
 
 Let's look at the first function.
 ```
@@ -81,7 +87,9 @@ function updateSubredditList() {
 This function deals with dynamically updating the list of subreddits in our modal. We first want to get where we will be inserting this list which is done by the variable subredditsList using the ID of the same name. We then clear any existing list and start population. We use a forEach loop on our data stored in joinedSubreddits. We have to create a new element 'li' for each list element we add. Then update the new list item with its respective name and add some Bootstrap styling to it. Finally, we want to append our new document element to the correct position of subredditsList. This will dynamically create list items based on our array. 
 
 
+
 ***
+
 
 
 ### Backend:
@@ -119,6 +127,7 @@ This piece refers to the MongoDB collection storing user data that has subreddit
 
 
 
+
 ## Task: As a developer, I will use a model class for the subreddit pages.
 We have a total of 9 subreddits so there are 9 files that needed to be created. To quickly list them:
 * Action.cshtml
@@ -132,6 +141,7 @@ We have a total of 9 subreddits so there are 9 files that needed to be created. 
 * Thriller.cshtml
 
 The pages will be called in our _Layout.cshtml and Explore.cshtml views. The calling of the subreddit pages are handled by functions in the HomeController.cs . To describe the creation of these files I will walk through the steps taken for our Action subreddit. Then these steps can be applied to the rest of the subreddits with minor tweaks. 
+
 
 ### Frontend: 
 Let's first discuss some styling choices we made. These classes will go at the top of our file inside of <style> in our head span. 
@@ -242,6 +252,7 @@ Also important to note that we have a class for our toast notifications as well.
 This class handles our toast container. We want our notifications to be at the top right of our screen. Preferably between the nav bar and the subreddit header. We also attach a high index value to ensure that our toast is in front of other elements on the page. 
 
 
+
 Now moving on to our body. We will have to make our header, placeholder cards, sidebar, and toasts. To start, how header container is given below.
 ```
 <div class="subreddit-header">
@@ -255,6 +266,7 @@ Now moving on to our body. We will have to make our header, placeholder cards, s
 </div>
 ```
 This is where we provide the title of our subreddit which is r/Action. We also place our two buttons inside here. Our buttons use simple Bootstrap styling. When creating the rest of the subreddits, ensure that the title is changed to match the page being created.
+
 
 The next two boxes of code will be placed inside a div with the class main-content like so `<div class="container mt-4 main-content">`. This applies that shift left needed while also using some Bootstrap styling. First we have our placeholder cards below.
 ```
@@ -325,6 +337,8 @@ Finally, we have our toast container.
 ```
 As you can see what have a toast notification for joining and leaving. They are structured almost identically besides having separate ids, different text, and background color. The bg-success for joining will appear as green while the bg-danger for leaving will appear as red. These notifications use Bootstrap styling for a better appearance. The calling of the notifications will be handled in our functions script. 
 
+
+
 First let's note important variables to be created.
 * var joinButton = document.getElementById("joinButton");
 * var toastJoin = new bootstrap.Toast(document.getElementById("toastJoin"));
@@ -332,6 +346,7 @@ First let's note important variables to be created.
 * var subredditName = "r/Action"; 
 * var userSubreddits = []; 
 We want to be able to easily reference the join button and toast elements. We can do this by getting the element Id and saving it to a variable. Then to make our life easier we want to save our subredditName inside a variable. This is beneficial for when you need to make all the other subreddit pages. You will just have to update this one variable. Finally, we create an empty array that will hold the subreddits the user decides to join. 
+
 
 Our first function will handle fetching the initial list of joined subreddits from the database.
 ```
@@ -412,7 +427,7 @@ function showToast(joined) {
 }
 ```
 ### Toast implementation Backend
-This is a simple function that displays the proper toast function. The joined parameter is passed from the joinButton.addEventListener which involves reading the action. Basically, if joined is true then we use our previous created toastJoin variable and attach .show() which is a function used with toast. That does what it says and shows the toast. If showToast is called and is passed false, then that means we want to show the leaving notification. 
+This is a simple function that displays the proper toast function. The joined parameter is passed from the joinButton.addEventListener which involves reading the action. Basically, if joined is true then we use our previous created toastJoin variable and attach .show() which is a function used with toast. That does what it says and shows the toast. If showToast is called and is passed false, then that means we want to show the leaving notification. Also note that this script `<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>` is needed for Bootstrap toast functionality. 
 
 
 
@@ -590,8 +605,173 @@ Now moving on to our body. We will have a total of nine cards. I will walk throu
         <!-- Card Grid for Explore Page -->
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 ```
-This container uses Bootstrap styling and responsiveness. We also apply some of custom class from style. All of the cards will then fall into this container. Hence at the end of implementing your nine cards, you need to include three ending </div> statements.
+This container uses Bootstrap styling and responsiveness. We also apply some of custom class from style. All of the cards will then fall into this container. Hence at the end of implementing your nine cards, you need to include three ending </div> statements. Moving on, let's start with the creation of the first subreddit's card.
+```
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Action">
+    <div class="card explore-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4081/4081692.png" alt="Action Image">
+        <div class="card-body">
+            <h5 class="card-title">r/Action</h5>
+                <p class="card-text">Explore pulse-pounding films full of intense action, daring stunts, and explosive excitement.</p>
 
+                <span class="btn join-btn w-100" id="joinButton_Action" onclick="toggleJoin(event, 'r/Action')">Join</span>
+                
+        </div>
+    </div>
+    </a>
+</div>
+```
+This card is the r/Action genre as can be seen by the various parts that include "Action" text. This card uses Bootstrap styling along with some custom classes we created. Note that there is a call to the HomeController for the asp-"Action". This is a function that will open up the Action subreddit page called Action.cshtml . There is also a visible link included which is actually the image we will use for this card. Then we include the title and a generic sentence for the user to be informed what the subreddit r/Action is about. Finally, we include a join button with a unique id and an onclick action. Keeping the same naming convention for the join id and onclick is important when it comes to our functions in the script. That is all it takes to create one of our cards for the explore page. Now for the creation of the next eight, you must change asp-action, the image, title, body text, and join button parts to match the current subreddit. I will include the rest of the code for the other genres, but the explanation stays the same for the logic. 
+```
+<!-- genre box 2 -->
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Comedy">
+        <div class="card explore-card">
+            <img src="https://icon-library.com/images/comedy-icon/comedy-icon-23.jpg" alt="Comedy Image">
+            <div class="card-body">
+                <h5 class="card-title">r/Comedy</h5>
+                <p class="card-text">Join in for lighthearted conversations about films designed to entertain and make you laugh</p>
+
+                <span class="btn join-btn w-100" id="joinButton_Comedy" onclick="toggleJoin(event, 'r/Comedy')">Join</span>
+                
+            </div>
+        </div>
+    </a>
+</div>
+
+<!-- genre box 3 -->
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Drama">
+        <div class="card explore-card">
+            <img src="https://cdn4.iconfinder.com/data/icons/school-subjects/256/Theatre-2-512.png" alt="Drama Image">
+            <div class="card-body">
+                <h5 class="card-title">r/Drama</h5>
+                <p class="card-text">Discuss powerful narratives and emotionally rich films that delve into real-life struggles and relationships.</p>
+
+                <span class="btn join-btn w-100" id="joinButton_Drama" onclick="toggleJoin(event, 'r/Drama')">Join</span>
+
+            </div>
+        </div>
+    </a>
+</div>
+
+<!-- genre box 4 -->
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Fantasy">
+        <div class="card explore-card">
+            <img src="https://static.vecteezy.com/system/resources/previews/000/125/714/original/vector-free-fantasy-icons.jpg" alt="Fantasy Image">
+            <div class="card-body">
+                <h5 class="card-title">r/Fantasy</h5>
+                <p class="card-text">Step into discussions about fantastical worlds, magical creatures, and epic adventures.</p>
+
+                <span class="btn join-btn w-100" id="joinButton_Fantasy" onclick="toggleJoin(event, 'r/Fantasy')">Join</span>
+
+            </div>
+        </div>
+    </a>
+</div>
+
+<!-- genre box 5 -->
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Horror">
+        <div class="card explore-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2589/2589413.png" alt="Horror Image">
+            <div class="card-body">
+                <h5 class="card-title">r/Horror</h5>
+                <p class="card-text">Share your thoughts on spine-chilling films that evoke fear, suspense, and the supernatural.</p>
+
+                <span class="btn join-btn w-100" id="joinButton_Horror" onclick="toggleJoin(event, 'r/Horror')">Join</span>
+
+            </div>
+        </div>
+    </a>
+</div>
+
+<!-- genre box 6 -->
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Mystery">
+        <div class="card explore-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/4114/4114763.png" alt="Mystery Image">
+            <div class="card-body">
+                <h5 class="card-title">r/Mystery</h5>
+                <p class="card-text">Unravel the most complex plots and puzzles in mind-bending mystery films.</p>
+
+                <span class="btn join-btn w-100" id="joinButton_Mystery" onclick="toggleJoin(event, 'r/Mystery')">Join</span>
+
+            </div>
+        </div>
+    </a>
+</div>
+
+<!-- genre box 7 -->
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Romance">
+        <div class="card explore-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/4283/4283635.png" alt="Romance Image">
+            <div class="card-body">
+                <h5 class="card-title">r/Romance</h5>
+                <p class="card-text">Talk about heartfelt films about love, relationships, and the emotional highs and lows they bring.</p>
+
+                <span class="btn join-btn w-100" id="joinButton_Romance" onclick="toggleJoin(event, 'r/Romance')">Join</span>
+
+            </div>
+        </div>
+    </a>
+</div>
+
+<!-- genre box 8 -->
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="ScienceFiction">
+        <div class="card explore-card">
+            <img src="https://static.vecteezy.com/system/resources/previews/007/665/778/large_2x/science-fiction-icon-set-free-vector.jpg" alt="Science Fiction Image">
+            <div class="card-body">
+                <h5 class="card-title">r/Science Fiction</h5>
+                <p class="card-text">Explore futuristic worlds, advanced technology, and imaginative concepts that challenge reality.</p>
+
+                <span class="btn join-btn w-100" id="joinButton_ScienceFiction" onclick="toggleJoin(event, 'r/ScienceFiction')">Join</span>
+
+            </div>
+        </div>
+    </a>
+</div>
+
+<!-- genre box 9 -->
+<div class="col">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Thriller">
+        <div class="card explore-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/4114/4114756.png" alt="Thriller Image">
+            <div class="card-body">
+                <h5 class="card-title">r/Thriller</h5>
+                <p class="card-text">Dive into gripping films that keep you guessing with suspenseful plots and intense, edge-of-your-seat moments.</p>
+
+                <span class="btn join-btn w-100" id="joinButton_Thriller" onclick="toggleJoin(event, 'r/Thriller')">Join</span>
+
+            </div>
+        </div>
+    </a>
+</div>
+```
+
+Next, we want to include our toast container for our toast notifications. 
+```
+<div class="toast-container">
+    <div id="toastJoin" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastJoinMessage"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+
+    <div id="toastLeave" class="toast align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastLeaveMessage"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+```
+As you can see what have a toast notification for joining and leaving. They are structured almost identically besides having separate ids, different text ids, and background color. The bg-success for joining will appear as green while the bg-danger for leaving will appear as red. These notifications use Bootstrap styling for a better appearance. The calling of the notifications will be handled in our functions script. The set up for this toast model is almost identical to the set up used for all the subreddit pages with the exception of we will update the text inside the notification during our function calls.
 
 
 
