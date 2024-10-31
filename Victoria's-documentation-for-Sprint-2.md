@@ -776,5 +776,102 @@ As you can see what have a toast notification for joining and leaving. They are 
 
 
 
+***
+
+
+
+### Backend:
+
+
+To start, let's bring attention to some variables we will be using for our functions.
+```
+var userSubreddits = []; 
+var toastJoin = new bootstrap.Toast(document.getElementById("toastJoin"));
+var toastLeave = new bootstrap.Toast(document.getElementById("toastLeave"));
+```
+We want to update our list locally, so we instantiate an empty list variable. Then to make our life easier we save Toast variables that fetch and instantiate toast objects from our toast ids. Keep in mind, you have to include the script `<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>` for these toast objects functionality. 
+
+Now, let's go over the first function we created. 
+```
+document.addEventListener('DOMContentLoaded', function () {
+    fetch('/Home/GetJoinedSubreddits')
+        .then(response => response.json())
+        .then(data => {
+            userSubreddits = data[0] === "Your not apart of any yet... Join some Subreddits!!" ? [] : data;
+            updateButtonStates(); 
+        })
+        .catch(error => console.error('Error fetching joined subreddits:', error));
+});
+```
+This function calls the HomeController's function GetJoinedSubreddits. The response of that function will be a JSON element that we will save. We then use a ternary operator to easily decide what to do if the list is empty. To explain, if the first element in the data list is the default "empty" string than our UserSubreddits will take in an empty list. If that statement reads as false, then our variable will take in the data collected from the response. Our next step is updating the button states to properly match if the user is joined. We do this by calling the following function.
+```
+function updateButtonStates() {
+    userSubreddits.forEach(subreddit => {
+        var subredditKey = subreddit.split('/')[1]; 
+        var button = document.getElementById(`joinButton_${subredditKey}`);
+        if (button) {
+            button.textContent = "Joined";
+            button.classList.add("joined");
+        }
+    });
+}
+```
+This function will handle updating the explore page join buttons when the list is first fetched from the database. userSubreddits now include our imported list so we can perform .forEach to work with our individual subreddits. Keep in mind how we named our ids for each join button; for example, our join button for action was named 'joinButton_Action'. Hence, we now have to extract the key of just the subreddit name from our list elements. We do this by creating a variable called subredditKey that involves splitting a singular userSubreddit's element into a list by the slash and taking the second element which will be just the key needed. For example, we would extract the key like 'Action' from 'r/Action'. Then we want to have a button variable that will fetch the desired join button's id using our key. Finally, we use an if statement with our button and if we get back true than we want to update the join button. We change the text to 'Joined' simply using a built-in function and then we add our class .joined from our styling section in head. Our next step is handling when the join button is activated after the initial updating of the page is done. We do this using the following function.
+```
+function toggleJoin(event, subredditName) {
+    event.preventDefault();
+    var button = event.target;
+
+    if (userSubreddits.includes(subredditName)) {
+        userSubreddits = userSubreddits.filter(sub => sub !== subredditName);
+        button.textContent = "Join";
+        button.classList.remove("joined");
+        showToast(false, subredditName);
+    } else {
+        userSubreddits.push(subredditName);
+        button.textContent = "Joined";
+        button.classList.add("joined");
+        showToast(true, subredditName);
+    }
+
+    saveSubreddits();
+}
+```
+This function is called during onclick for each joined button. It handles join and unjoin actions as well as updating the local list. At end we call our function to send our updated list to be saved in database. To start, first we want to know what subreddit's join button is being activated and we do this by using a variable called button that is instantiated to event.target which event is a parameter. Next, we want to handle our second parameter which is subredditName. We will use this parameter during our if-else statement with updating our local list. Hence, we first check if our local list contains the subreddit we are working on. If it does, then that means our action must be unjoining that subreddit. We take it out of our local list by filtering it out. Then we want to update the text back to join and take of the .joined class. Lastly, we want to call the function for showing our toast notification and pass a false Boolean along with the subredditName. If our if statements read false, then that means our local list does not include our targeted subreddit meaning we are joining. We want to update the text to joined and add the class .joined to the button. Lastly, we want to call the function for showing our toast notification and pass a true Boolean along with the subredditName. At the end we call our function for saving our local list into the database. 
+```
+function saveSubreddits() {
+    const updatedSubredditsString = userSubreddits.length > 0 ? userSubreddits.join(', ') : "Your not apart of any yet... Join some Subreddits!!";
+    fetch('/Home/UpdateSubredditStatus', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updatedSubreddits: updatedSubredditsString })
+    })
+        .then(response => response.json())
+        .then(data => console.log("Updated subreddits on server:", data))
+        .catch(error => console.error('Error updating subreddits on server:', error));
+}
+```
+To start we use a ternary operator to easily handle an empty case. If the length of our list is greater than zero than that means we have elements that need to get joined by commas into a single string. If that is false then we have no joined subreddits, so we want to pass our default message. We use the function in our HomeController called UpdateSubredditStatus that is a post method. We send it our freshly made variable that will be stringified using JSON. The variable updatedSubreddits is from our UserModel that is a class to handle incoming request for the controllers that handle updating subreddits. If all goes well, we included a console log to show what got pushed into the database. Our last function is handling calling toast.
+```
+function showToast(joined, subreddit) {
+    var message;
+    var toastElement;
+
+    if (joined) {
+        message = `You have joined ${subreddit} !`;
+        toastElement = document.getElementById("toastJoinMessage");
+        toastJoin.show();
+    } else {
+        message = `You have left ${subreddit} .`;
+        toastElement = document.getElementById("toastLeaveMessage");
+        toastLeave.show();
+    }
+
+    //attach message to toast ID
+    toastElement.textContent = message;
+}
+```
+This function is set up a little differently than our functions created for the subreddit pages. That is because each message will differ depending on the subreddit being joined or left. To handle this, we will create a message variable that will involve using the parameter subreddit. Also, remember when we called this function, we passed a Boolean for the first parameter joined. If we were trying to show a joining toast then true was passed, if we were calling a leaving toast then false was passed. Which leads us to our if-else statement. If joined was true, then our message 
+
 
 
