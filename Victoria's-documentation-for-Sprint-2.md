@@ -774,16 +774,7 @@ Next, we want to include our toast container for our toast notifications.
 As you can see what have a toast notification for joining and leaving. They are structured almost identically besides having separate ids, different text ids, and background color. The bg-success for joining will appear as green while the bg-danger for leaving will appear as red. These notifications use Bootstrap styling for a better appearance. The calling of the notifications will be handled in our functions script. The set up for this toast model is almost identical to the set up used for all the subreddit pages with the exception of we will update the text inside the notification during our function calls.
 
 
-
-
-***
-
-
-
-### Backend:
-
-
-To start, let's bring attention to some variables we will be using for our functions.
+To continue, we want to look at the script part of our file. Let's bring attention to some variables we will be using for our functions.
 ```
 var userSubreddits = []; 
 var toastJoin = new bootstrap.Toast(document.getElementById("toastJoin"));
@@ -871,7 +862,21 @@ function showToast(joined, subreddit) {
     toastElement.textContent = message;
 }
 ```
-This function is set up a little differently than our functions created for the subreddit pages. That is because each message will differ depending on the subreddit being joined or left. To handle this, we will create a message variable that will involve using the parameter subreddit. Also, remember when we called this function, we passed a Boolean for the first parameter joined. If we were trying to show a joining toast then true was passed, if we were calling a leaving toast then false was passed. Which leads us to our if-else statement. If joined was true, then our message 
+This function is set up a little differently than our functions created for the subreddit pages. That is because each message will differ depending on the subreddit being joined or left. To handle this, we will create a message variable that will involve using the parameter subreddit. Also, remember when we called this function, we passed a Boolean for the first parameter joined. If we were trying to show a joining toast then true was passed, if we were calling a leaving toast then false was passed. Which leads us to our if-else statement. If joined was true, then our message should be updated saying joining happened to that specific subreddit. We will use the parameter subreddit to specify that subreddit joined. Then we want to get the specific toast element and additionally show that toast. Then if we are leaving, we similarity want to update the message, gram the toast element, and show toastLeave. Finally at the end we update the text for the toast to be our newly created message. 
+
+
+
+
+***
+
+
+
+### Backend:
+As you can see in our functions we use two paths:
+* /Home/GetJoinedSubreddits
+* /Home/UpdateSubredditStatus
+These refer to functions that are created in our HomeController.cs
+These functions have already been explained in the backend topic under the Task: As a developer, I will use a model class for the subreddit pages. The explanation is the same so navigate to that section using the rightmost sidebar. 
 
 
 
