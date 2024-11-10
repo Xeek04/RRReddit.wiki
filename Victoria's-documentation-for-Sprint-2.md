@@ -96,27 +96,41 @@ This function deals with dynamically updating the list of subreddits in our moda
 As you can see in our function created for the eventListener of 'fetchSubreddits' we use the path /Home/GetSubreddits. This refers to a function used in our HomeController.cs
 
 ```
-[HttpGet]
-public async Task<IActionResult> GetSubreddits()
-{
-    var user = await _users.Find(_ => true).FirstOrDefaultAsync();
-    var subredditsString = user.Subreddits;
+ [HttpGet]
+ public async Task<IActionResult> GetSubreddits()
+ {
+     var email = HttpContext.Session.GetString("UserEmail");
+     var name = email.Split('@')[0];
 
-    if (string.IsNullOrEmpty(subredditsString))
-    {
-        subredditsString = "Your not apart of any yet... Join some Subreddits!!";
-    }
+     if (string.IsNullOrEmpty(email))
+     {
+         return Json(new { message = "User not logged in." });
+     }
 
-    var subredditList = subredditsString.Split(", ").ToList();
+     var user = await _users.Find(u => u.UserName == name).FirstOrDefaultAsync();
 
-    return Json(subredditList);
-}
+     if (user == null)
+     {
+         return Json(new { message = "User not found." });
+     }
+
+     var subredditsString = user.Subreddits;
+
+     if (string.IsNullOrEmpty(subredditsString))
+     {
+         subredditsString = "Your not apart of any yet... Join some Subreddits!!";
+     }
+
+     var subredditList = subredditsString.Split(", ").ToList();
+
+     return Json(subredditList);
+ }
 ```
 This function involves retrieving the subreddits field for the user from the database, converting the comma-separated Subreddits string into an array format, and returning that array as a JSON object. It also handles if no subreddits are joined then a default message is given. The first step is noting that the variable _users is defined as
 ```
 private readonly IMongoCollection<DatabaseUser>? _users;
 ```
-This piece refers to the MongoDB collection storing user data that has subreddits attached. Using this, we first fetch the user's subreddits field as a single string. This is a string by design choice of saving subreddits as a single string in the database. Next, we want to handle if that string is empty or null. We do that by applying the built-in function .IsNullOrEmpty to our string. If this returns true, then we pass in our default message. If not, we move on to splitting our string into an array. Our single string in the database is saved using commas so that will be our splitting point for our array. Finally, after acquiring this array we want to return it as a JSON object. 
+This piece refers to the MongoDB collection storing user data that has subreddits attached. We first find the specific user that is logged in by taking in their email. Then we want to split that email by @ and save the front part which signals their username. Then we place a simple if statement for double checking the user is logged in properly. If so, then we move on to actually finding the user in our database using the name variable we created. We also place another if statement for checking that if the user is not found in our database. Using this, we then fetch the user's subreddits field as a single string. This is a string by design choice of saving subreddits as a single string in the database. Next, we want to handle if that string is empty or null. We do that by applying the built-in function .IsNullOrEmpty to our string. If this returns true, then we pass in our default message. If not, we move on to splitting our string into an array. Our single string in the database is saved using commas so that will be our splitting point for our array. Finally, after acquiring this array we want to return it as a JSON object. 
 
 
 
@@ -443,24 +457,46 @@ These refer to functions that are created in our HomeController.cs
 
 The first function to cover is GetJoinedSubreddits. Keep in mind we are using the instantiated variables `private readonly IMongoCollection<DatabaseUser>? _subreddits;` and `_subreddits = mongoDatabase.Database?.GetCollection<DatabaseUser>("subreddits");`
 ```
-/* this function is used in modyfing the subreddits during actions of joining/unjoing. called in each subreddit pages */
-[HttpGet]
-public async Task<IActionResult> GetJoinedSubreddits()
-{
-    var user = await _users.Find(_ => true).FirstOrDefaultAsync(); 
-    var subredditsString = user?.Subreddits ?? "";
+        [HttpGet]
+        public async Task<IActionResult> GetJoinedSubreddits()
+        {
+            var email = HttpContext.Session.GetString("UserEmail");
+            var name = email.Split('@')[0];
 
-    return Json(subredditsString.Split(", ").ToList());
-}
+            if (string.IsNullOrEmpty(email))
+            {
+                return Json(new { message = "User not logged in." });
+            }
+
+            var user = await _users.Find(u => u.UserName == name).FirstOrDefaultAsync();
+
+            if (user == null)
+            {
+                return Json(new { message = "User not found." });
+            }
+
+            var subredditsString = user?.Subreddits ?? "";
+
+            return Json(subredditsString.Split(", ").ToList());
+        }
 ```
-This function is used for getting the joined subreddits under a user. We first get the user by using a .Find call. We than create a variable for storing the string collected from the database under the user's subreddits. Finally, we return a JSON object of that string being split by commas and made into a list. The next function is the UpdateSubredditStatus that handles taking in our local list, converting it to a string, and pushing it into the subreddits field.
+This function is used for getting the joined subreddits under a user. We first get the user by using a .Find call that we explained before. We than create a variable for storing the string collected from the database under the user's subreddits. Finally, we return a JSON object of that string being split by commas and made into a list. The next function is the UpdateSubredditStatus that handles taking in our local list, converting it to a string, and pushing it into the subreddits field.
 ```
 [HttpPost]
 public async Task<IActionResult> UpdateSubredditStatus([FromBody] UpdateSubredditRequest request)
 {
     Console.WriteLine($"Received request to update subreddits: {request.UpdatedSubreddits}");
 
-    var user = await _users.Find(_ => true).FirstOrDefaultAsync();
+    var email = HttpContext.Session.GetString("UserEmail");
+    var name = email.Split('@')[0];
+
+    if (string.IsNullOrEmpty(email))
+    {
+        return Json(new { message = "User not logged in." });
+    }
+
+    var user = await _users.Find(u => u.UserName == name).FirstOrDefaultAsync();
+
     if (user == null)
     {
         Console.WriteLine("User not found");
