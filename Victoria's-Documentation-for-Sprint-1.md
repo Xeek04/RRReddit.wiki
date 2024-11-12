@@ -1,0 +1,116 @@
+# Tori's User Story: As a user, I can go to a genre and see movie recommendations. 
+For this sprint, I took on the following tasks:
+* As a developer, I will use .netcore for frontend
+* As a developer, I will implement a functional nav bar
+* As a developer, I will map out what the landing page will look like
+* As a developer, I will have topics be clickable that lead to a different page
+As a group we decided my tasks were going to be more focused on the frontend look of our website. I will explain the expectations and things we discussed as a group regarding the task. To begin, I will start by describing my first task.
+
+
+
+***
+
+
+## As a developer, I will use .netcore for frontend
+Before we started working on this project, we all had to figure out what language we wanted to use. We settled on using ASP.NET Core for the creation of our website. We decided this task was important for me because we wanted to have a consistent design choice among us. Since I was in charge of the initial set up of our pages, it was important I had a good understanding of netcore. Hence, I was in charge of looking up the documentation and following the guidelines. I found the following website to be helpful with my navigation:
+`https://learn.microsoft.com/en-us/aspnet/core/?view=aspnetcore-8.0`
+
+
+
+***
+
+
+## As a developer, I will implement a functional nav bar
+Our project is a demake of Reddit so we wanted our website to look as close as possible. So for this task, we wanted to implement a nav bar that was similar to Reddit's navbar. That means we wanted our name with icon, search bar, create icon, and account icon in this upper nav bar. So to start, I will explain some styling choices that were made. These choices can be find in our <style> brackets located at the top of _Layout.cshtml
+```
+    .navbar-nav .nav-link {
+        transition: background-color 0.3s ease, color 0.3s ease, border-radius 0.3s ease;
+        padding: 8px 16px; 
+    }
+```
+This class dealt with the hovering effect for our buttons located in the nav bar. The transition uses variables that are made in the next class; but to describe it, when we hover over the button a background color will appear while changing the text color and having a rounded shape circling the button. Also padding was added for a more button-like appearance.
+```
+        .navbar-nav .nav-link:hover {
+            background-color: #f0f0f0; 
+            color: #0056b3; 
+            border-radius: 20px; 
+        }
+```
+This class has our variables used during transition for hover. Our background-color is light gray, color is blue, and the border-radius means rounded corners are added. 
+```
+    .navbar-brand {
+        font-weight: bold;
+        font-size: 1.5rem;
+        font-family: 'Arial Rounded MT', sans-serif;
+    }
+```
+This class dealt with having our website name stand out. We did this by having a custom style for just RRRedit where we made it bold, increased its size, and changed its font. Now the next classes deal with the positioning of the nav bar.
+```
+    .navbar {
+        z-index: 1050; 
+        position: relative;
+    }
+```
+This class ensures that our nav bar will stay in front of other elements on our pages. The higher the z-index the more it will stay ahead of other elements. Then the position relative ensured it stayed on top. 
+
+
+Next, we can get into the actual creation of the nav bar. First, we wrapped this inside a <nav> element because that makes it easier to keep track. We gave the nav element the following class.
+```
+ <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+```
+This was in charge of setting general navbar styling, making it collapsible depending on the screen size, applying a light color scheme, having a border at the bottom, creating a shadow effect, and adding a gap at the bottom margin.  
+```
+     <div class="container-fluid">
+         <!-- RRRedit logo button-->
+         <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+             <i class="bi bi-film" style="margin-right: 5px;"></i> RRReddit
+         </a>
+```
+Next, we add a container-fluid div to ensure that the nav bar stretched to fill our window. In here, we first add our website brand with its logo. We apply Bootstrap classes to vertically align this icon with the website name. The <i> refers to the icon we selected to be attached to our brand name. Finally, we use asp-area, asp-controller, and asp-action attributes to direct the user to the home page whenever our brand is clicked. 
+```
+         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                 aria-expanded="false" aria-label="Toggle navigation">
+             <span class="navbar-toggler-icon"></span>
+         </button>
+```
+This next part is the button that will appear when the window is shrunk. This button is a drop-down menu with the following things inside. 
+```
+         <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between w-100">
+```
+This will handle the collapsible menu layout. Everything inside this div will include the elements placed inside the drop-down menu. Keep in mind, this will only appear when the window shrinks. 
+```
+             <form class="d-flex mx-auto" role="search" method="GET" action="/search">
+                 <input class="form-control" type="search" placeholder="Search RRReddit" aria-label="Search">
+             </form>
+```
+To match Reddit, we want to create a centered search bar. We use <form> for submitting of a user's input. We get this centered horizontally using d-flex and mx-auto classes. Then we add the role="search" to indicate that the form is used for searching purposes. Then we include a placeholder text to help indicate the purpose for users. Next, we move onto our right aligned buttons.  
+```
+             <ul class="navbar-nav ml-auto">
+                 <li class="nav-item">
+                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">
+                         <i class="bi bi-plus-lg"></i> Create
+                         <!-- will be changed to match Coby code-->
+                     </a>
+                 </li>
+```
+This button is for creation of posts. It is currently just a placeholder for now until later sprints implement it. For now, it maps to our privacy page. It uses our custom nav-link class as well as applying a dark color to text. The icon used is a plus symbol. 
+```
+                 <li class="nav-item">
+                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">
+                         <i class="bi bi-person-circle"></i> Account
+                     </a>
+                 </li>
+             </ul>
+
+
+         </div>
+     </div>
+ </nav>
+```
+This is the second button located at the right of our nav bar. This button uses our custom nav-link class as well as applying a dark color to text. It also maps to our privacy page for now. The icon used is a person symbol. 
+
+
+
+
+
+
