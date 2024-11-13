@@ -140,11 +140,134 @@ This class deals with how the links in the sidebar will look. The text color wil
 </style>
 ```
 On hover, apply a gray background while also changing the color text to blue. 
+```
+ #sticky-sidebar {
+     top: 56px; 
+     left: 0;
+     width: 200px; 
+     height: calc(100vh - 56px); 
+     z-index: 1000; 
+ }
+```
+This class deals with sidebar positioning. We want it to start a little lower, on the left side, have a width of 200 and a lower z-index score to ensure it stays behind navbar. Height is calculated by subtracting the nav bar height.
+```
+ .main-content {
+     margin-left: 240px; 
+     padding-top: 56px; 
+ }
+```
+This class ensures that main content gets shifted left and down to account for the sidebar and navbar. Now let's move onto the creation of the sidebar. 
 
 
+```
+<div id="sticky-sidebar" class="position-fixed">
+    <div class="nav flex-column flex-nowrap vh-100 overflow-auto p-2">
+
+        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+            <i class="bi bi-house-fill"></i> Home
+        </a>
+
+        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Explore">
+            <i class="bi bi-search-heart"></i> Explore
+        </a>
+```
+First we give it a unique id and make the sidebar "sticky". this means it stays in a fixed postion as the user scrolls. Then we arrange the sidebar items vertically, prvent wrapping, set the viewport height, allow scrolling inside the sidebar, and add spacing. Then the first two elements we want in our sidebar is Home and explore. These are links that point to their respective page. 
+```
+
+        <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="communitiesDropdown" role="button" data-bs-toggle="collapse" data-bs-target="#communitiesMenu" aria-expanded="false" aria-controls="communitiesMenu">
+                <i class="bi bi-people-fill"></i> Communities
+            </a>
+
+            <div class="collapse" id="communitiesMenu">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Action">r/Action</a>
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Comedy">r/Comedy</a>
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Drama">r/Drama</a>
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Fantasy">r/Fantasy</a>
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Horror"> r/Horror </a>
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Mystery">r/Mystery</a>
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Romance">r/Romance</a>
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="ScienceFiction">r/Science Fiction</a>
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Thriller">r/Thriller</a>
+
+</div>
+        </div>
+        <hr>
+```
+Next we want a dropdown menu for communities. We first define it, style it to be clickable, use Bootstrap collapse functionality, and put the content inside of collapse. All the content in here is the subreddit names. Each subreddit points to their respective page using the home controller. 
+```
+
+        <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="ResourcesDropdown" role="button" data-bs-toggle="collapse" data-bs-target="#resourcesMenu" aria-expanded="false" aria-controls="resourcesMenu">
+                <i class="bi bi-info-circle"></i> Resources
+            </a>
+
+            <div class="collapse" id="resourcesMenu">
+                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Info">About RRReddit </a>
+                <!--
+                <a href="#" class="nav-link">Whatever else</a>
+                -->
+            </div>
+        </div>
+        <hr>
 
 
+    </div>
+```
+Finally we want to do a dropdown for resources. This is set up similar to how communities work. The last part we need to go over is how the homeController is used to open each page. 
 
+## As a developer, I will have topics be clickable that lead to a different page
+
+This task refers to the homeController functions used in the communties drop down menu. The functions are below:
+
+```
+public IActionResult Action()
+{
+    return View();
+}
+
+public IActionResult Comedy()
+{
+    return View();
+}
+
+public IActionResult Drama()
+{
+    return View();
+}
+
+public IActionResult Fantasy()
+{
+    return View();
+}
+
+public IActionResult Horror()
+{
+    return View();
+}
+
+public IActionResult Mystery()
+{
+    return View();
+}
+
+public IActionResult Romance()
+{
+    return View();
+}
+
+public IActionResult ScienceFiction()
+{
+    return View();
+}
+
+public IActionResult Thriller()
+{
+    return View();
+}
+```
+
+These simply open up the respective view page that has the same name as the function. 
 
 
 
