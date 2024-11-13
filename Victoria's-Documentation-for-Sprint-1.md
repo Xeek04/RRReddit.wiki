@@ -4,6 +4,8 @@ For this sprint, I took on the following tasks:
 * As a developer, I will implement a functional nav bar
 * As a developer, I will map out what the landing page will look like
 * As a developer, I will have topics be clickable that lead to a different page
+
+
 As a group we decided my tasks were going to be more focused on the frontend look of our website. I will explain the expectations and things we discussed as a group regarding the task. To begin, I will start by describing my first task.
 
 
