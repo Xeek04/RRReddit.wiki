@@ -107,7 +107,42 @@ This button is for creation of posts. It is currently just a placeholder for now
      </div>
  </nav>
 ```
-This is the second button located at the right of our nav bar. This button uses our custom nav-link class as well as applying a dark color to text. It also maps to our privacy page for now. The icon used is a person symbol. 
+This is the second button located at the right of our nav bar. This button uses our custom nav-link class as well as applying a dark color to text. It also maps to our privacy page for now. The icon used is a person symbol. Now moving on, we also have the sidebar creation in the layout page. This sidebar was made for the following task.
+
+
+## As a developer, I will map out what the landing page will look like
+
+This task involved matching the Reddit landing page. So additionally, from the navbar we also wanted to have a sidebar. This task also dealt with putting placeholders in place to showcase what we're expecting our website to look like in the future. Further explanation will be given later. To start, let's go over styling choices made for the sidebar. 
+```
+<style>
+    #sticky-sidebar {
+        background-color: rgba(255, 255, 255, 0.85); 
+        border-right: 1px solid #d3d3d3; 
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); 
+    }
+```
+We first make a class to style the look of the sidebar. For the background color I went with a transparent background with a slight white tint. For the border, I did a grey border to separate the sidebar from content. Then lastly, I added a shadow. 
+```
+        #sticky-sidebar .nav-link {
+            color: #000; 
+            padding: 10px 15px;
+            font-weight: 500; 
+            border-radius: 4px; 
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+```
+This class deals with how the links in the sidebar will look. The text color will be black, there is some padding added, font weight, a border, and a transition for hovering.
+```
+            #sticky-sidebar .nav-link:hover {
+                background-color: rgba(0, 0, 0, 0.05); 
+                color: #0079d3; 
+            }
+</style>
+```
+On hover, apply a gray background while also changing the color text to blue. 
+
+
+
 
 
 
